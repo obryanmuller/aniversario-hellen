@@ -1,0 +1,46 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: #000; font-family: 'Montserrat', sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow: hidden; }
+
+#music-btn { position: fixed; top: 20px; right: 20px; z-index: 200; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; width: 45px; height: 45px; font-size: 20px; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+.playing { animation: spin 4s linear infinite; background: rgba(255, 71, 87, 0.8) !important; border-color: #ff4757 !important; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.story-container { display: flex; width: 100vw; height: 100vh; overflow-x: scroll; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+.story-container::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 100vw; height: 100vh; scroll-snap-align: start; position: relative; overflow: hidden; }
+.bg-img { width: 100%; height: 100%; object-fit: cover; position: absolute; z-index: 1; animation: zoomEffect 20s infinite alternate; }
+@keyframes zoomEffect { from { transform: scale(1); } to { transform: scale(1.1); } }
+.overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 15%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.1) 100%); z-index: 2; transition: opacity 0.5s ease; }
+.content { position: absolute; bottom: 0; width: 100%; padding: 40px 24px; z-index: 3; color: white; text-align: left; padding-bottom: 90px; transition: opacity 0.5s ease, transform 0.5s ease; pointer-events: none; }
+.hide-ui .content, .hide-ui .overlay, .hide-ui .arrow-hint { opacity: 0; }
+.hide-ui .content { transform: translateY(20px); }
+
+h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 8px; color: #ff4757; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); line-height: 1.1; }
+p { font-size: 1.05rem; line-height: 1.6; color: #f1f2f6; font-weight: 300; max-width: 95%; }
+.tag { display: inline-block; background: rgba(255, 71, 87, 0.2); color: #ff4757; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
+.arrow-hint { position: absolute; right: 20px; bottom: 50%; color: white; font-size: 2rem; animation: pointRight 1.5s infinite; z-index: 10; opacity: 0.6; text-shadow: 0 2px 5px rgba(0,0,0,0.5); transition: opacity 0.3s ease; pointer-events: none; }
+@keyframes pointRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: #ff4757; z-index: 100; transition: width 0.3s; }
+.counter-box { font-family: 'Courier Prime', monospace; background: rgba(0,0,0,0.6); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); margin-top: 15px; font-size: 0.9rem; line-height: 1.8; color: #fff; }
+.counter-box span { color: #ff4757; font-weight: bold; }
+
+.scratch-section { display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #222 0%, #000 100%); position: relative; }
+.sparkle { position: absolute; width: 4px; height: 4px; background: #d4af37; border-radius: 50%; animation: twinkle 3s infinite ease-in-out; opacity: 0; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.5); } 50% { opacity: 0.8; transform: scale(1.2); } }
+.ticket-wrapper { position: relative; padding: 10px; background: linear-gradient(45deg, #b8860b, #ffd700, #b8860b); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(255, 215, 0, 0.4); animation: floatTicket 4s ease-in-out infinite; }
+@keyframes floatTicket { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.coupon-container { position: relative; width: 320px; height: 200px; background: #fffdf0; border-radius: 8px; overflow: hidden; mask-image: radial-gradient(circle at 0 100px, transparent 15px, black 16px), radial-gradient(circle at 320px 100px, transparent 15px, black 16px); -webkit-mask-image: radial-gradient(circle at 0 100px, transparent 15px, black 16px), radial-gradient(circle at 320px 100px, transparent 15px, black 16px); }
+.coupon-content { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #333; border: 2px dashed #d4af37; margin: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+.coupon-content h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #111; margin: 5px 0; font-style: italic; }
+.emoji-prize { font-size: 2.5rem; margin-bottom: 5px; animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.serial-number { font-family: 'Courier Prime', monospace; font-size: 0.7rem; color: #999; margin-top: 10px; letter-spacing: 2px; }
+canvas#scratchCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; cursor: pointer; border-radius: 8px; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; }
+.scratch-instruction { margin-top: 30px; text-align: center; }
+.btn-reset { background: transparent; border: 1px solid #555; color: #777; padding: 5px 15px; border-radius: 20px; font-size: 0.7rem; cursor: pointer; margin-top: 10px; }
+
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+@media (max-width: 420px) { .coupon-container { width: 280px; height: 180px; } }

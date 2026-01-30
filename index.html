@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>H & B</title>
+  <link rel="apple-touch-icon" href="image/logohb.png" />
+  <link rel="icon" type="image/png" href="image/logohb.png" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#000000" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Courier+Prime&family=Cinzel:wght@700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <a href="#container" class="visually-hidden">Ir para o conteúdo</a>
+
+  <button id="music-btn" aria-pressed="false" aria-label="Tocar música">🎵</button>
+
+  <audio id="bg-music" preload="none" loop>
+    <source src="image/lofi.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="progress" class="progress-bar" aria-hidden="true"></div>
+
+  <main id="container" class="story-container" role="region" aria-label="Histórias">
+
+    <section class="card">
+      <img src="image/aniversario.jpg" class="bg-img" alt="Capa" onerror="this.src='https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">01/02/2002</span>
+        <h1>Parabéns, meu amor</h1>
+        <p>Preparei uma surpresa para contar a nossa história. Deslize para o lado ➜</p>
+        <br /><small style="font-size:0.7rem;opacity:0.6;">(Toque na tela para ocultar o texto)</small>
+      </div>
+      <div class="arrow-hint">➜</div>
+    </section>
+
+    <section class="card">
+      <img src="image/contador.jpg" class="bg-img" alt="Tempo" onerror="this.src='https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">Infinito</span>
+        <h1>Cada Segundo</h1>
+        <p>Não conto o tempo que passou, conto o tempo que ganhamos juntos.</p>
+        <div class="counter-box" id="timer">Calculando...</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/inicio.jpg" class="bg-img" alt="Inicio" onerror="this.src='https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">O Despertar</span>
+        <h1>Lembra dessa data?</h1>
+        <p>Mal sabia eu que já estava apaixonado. Aquele simples carinho nas costas despertou um amor que, hoje eu vejo, só cresce a cada dia mais.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/relacionamento.jpg" class="bg-img" alt="Riso" onerror="this.src='https://images.unsplash.com/photo-1523419409543-a5e549c1faa8?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">Nós Dois</span>
+        <h1>Nosso Relacionamento</h1>
+        <p>Essa foto nos resume. É leve. Tem riso, tem choro, mas o mais importante: tem muito amor e parceria.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/conquista.jpg" class="bg-img" alt="Carro" onerror="this.src='https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">Conquista</span>
+        <h1>Nosso Corsinha 🚗</h1>
+        <p>Nossa primeira grande conquista! Quem diria que iríamos ter o nosso carrinho aos 20 anos? É o nosso orgulho (rsrs).</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/imaginacao.jpg" class="bg-img" alt="Cotoquinho" onerror="this.src='https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">Destino</span>
+        <h1>Nós "cotoquinhos"</h1>
+        <p>Será que imaginávamos que estaríamos juntos após tanto tempo? Não sei... mas estamos aqui, e estamos muito bem.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/sorriso.jpg" class="bg-img" alt="Sorriso" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">Combustível</span>
+        <h1>Seu Sorriso</h1>
+        <p>O que estiver ao meu alcance para ver esse sorriso, eu faço. Ele é meu combustível diário.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/olhar.jpeg" class="bg-img" alt="Olhar" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">Paixão</span>
+        <h1>Seu Olhar</h1>
+        <p>Esse olhar me desmonta. Você sabe exatamente como me ter nas mãos. Sou completamente apaixonado nesses olhinhos.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/futuro1.png" class="bg-img" alt="Sonho" onerror="this.src='https://images.unsplash.com/photo-1509927083803-4bd519298ac4?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">O Grande Dia</span>
+        <h1>Meu Sonho</h1>
+        <p>Sonho todos os dias em te ver assim, toda de branco no altar, e eu gritando "SIM" para o mundo inteiro ouvir.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img src="image/futuro2.png" class="bg-img" alt="Futuro" onerror="this.src='https://images.unsplash.com/photo-1628258334105-2a0b3d6efee1?q=80&w=600'" />
+      <div class="overlay"></div>
+      <div class="content">
+        <span class="tag">Eternidade</span>
+        <h1>Nosso Futuro</h1>
+        <p>Me imagino assim: nossos filhos (nossas cópias), nossa casinha, nossa família. Tenho certeza que quero passar a vida toda ao seu lado.</p>
+      </div>
+    </section>
+
+    <section class="card scratch-section">
+      <div class="sparkle" style="top:20%;left:10%;"></div>
+      <div class="sparkle" style="top:70%;left:80%;animation-delay:1s;"></div>
+      <div class="sparkle" style="top:40%;left:60%;animation-delay:2s;"></div>
+
+      <div class="ticket-wrapper">
+        <div class="coupon-container">
+          <div class="coupon-content">
+            <div class="emoji-prize">💆‍♀️</div>
+            <p style="font-size:0.8rem;letter-spacing:2px;color:#888;text-transform:uppercase;">Vale Presente Especial</p>
+            <h2>Massagem<br/>Completa</h2>
+            <div class="serial-number"> • Olhe atras do seu celular •</div>
+            <div style="margin-top:10px;border-top:1px solid #ddd;padding-top:5px;width:100%;">
+              <small style="color:#b8860b;font-weight:bold;font-family:'Dancing Script';font-size:1.2rem;">Ass: Bryan</small>
+            </div>
+          </div>
+
+          <canvas id="scratchCanvas" role="img" aria-label="Área para raspar o prêmio"></canvas>
+        </div>
+      </div>
+
+      <div class="scratch-instruction">
+        <p style="color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,0.5);">✨ Revele seu presente ✨</p>
+        <p style="font-size:0.7rem;color:#666;margin-top:5px;">(Toque no centro dourado)</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
